@@ -30,14 +30,34 @@ Seluruh paket sudah menyertakan **Java 25 Runtime** bawaan (termasuk dukungan HT
 
 ---
 
-## Ringkasan Cara Install, Reinstall, & Uninstall Tiap OS
+## Ringkasan Cara Install, Update, Reinstall, & Uninstall Tiap OS
 
-| OS & Paket | Install | Reinstall / Repair | Uninstall | Lokasi Data User (Tetap Aman) |
-| :--- | :--- | :--- | :--- | :--- |
-| **Windows (`.exe`)** | Jalankan `.exe` (Wizard GUI) | Jalankan `.exe` versi sama -> klik **Yes (Repair)** | **Settings -> Apps** atau Start Menu (**Uninstall LLS Weigh**) | `%LOCALAPPDATA%\LLSWeigh\` *(atau folder kerja)* |
-| **macOS (`.dmg`)** | Buka `.dmg` -> seret `LLSWeigh.app` ke **Applications** | Tutup app -> seret `LLSWeigh.app` baru ke **Applications** -> **Replace** | Hapus `LLSWeigh.app` dari **Applications** (Move to Trash) | `~/Library/Application Support/LLSWeigh/` |
-| **Linux Debian / Ubuntu (`.deb`)** | `sudo apt install ./LLSWeigh-*.deb` | `sudo apt install --reinstall ./LLSWeigh-*.deb` | `sudo apt remove llsweigh` atau `sudo bash /opt/llsweigh/scripts/uninstall-linux.sh` | `~/.local/share/LLSWeigh/` |
-| **Linux Portable (`.tar.gz`)** | `bash scripts/install-linux.sh` *(atau `--system`)* | `bash scripts/install-linux.sh --reinstall` | `bash scripts/uninstall-linux.sh` | `~/.local/share/LLSWeigh/` |
+| OS & Paket | Install | Update | Reinstall / Repair | Uninstall | Lokasi Data User (Tetap Aman) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Windows (`.exe`)** | Jalankan `.exe` (Wizard GUI) | **Otomatis:** Pengaturan -> Aktivasi & Update *(silent + auto-restart)*<br>**Manual:** jalankan `.exe` baru | Jalankan `.exe` versi sama -> klik **Yes (Repair)** | **Settings -> Apps** atau Start Menu (**Uninstall LLS Weigh**) | `%LOCALAPPDATA%\LLSWeigh\` *(atau folder kerja)* |
+| **macOS (`.dmg`)** | Buka `.dmg` -> seret `LLSWeigh.app` ke **Applications** | **Dari App:** unduh & buka `.dmg` di Finder -> seret & **Replace**<br>**Manual:** buka `.dmg` baru -> **Replace** | Tutup app -> seret `LLSWeigh.app` versi sama ke **Applications** -> **Replace** | Hapus `LLSWeigh.app` dari **Applications** (Move to Trash) | `~/Library/Application Support/LLSWeigh/` |
+| **Linux Debian / Ubuntu (`.deb`)** | `sudo apt install ./LLSWeigh-*.deb` | **Otomatis:** Pengaturan -> Aktivasi & Update *(dialog sandi `pkexec` + auto-restart)*<br>**Manual:** `sudo apt install ./LLSWeigh-*.deb` | `sudo apt install --reinstall ./LLSWeigh-*.deb` | `sudo apt remove llsweigh` atau `sudo bash /opt/llsweigh/scripts/uninstall-linux.sh` | `~/.local/share/LLSWeigh/` |
+| **Linux Portable (`.tar.gz`)** | `bash scripts/install-linux.sh` *(atau `--system`)* | **Dari App:** folder unduhan terbuka otomatis -> ekstrak & `install-linux.sh`<br>**Manual:** ekstrak `.tar.gz` baru -> `bash scripts/install-linux.sh` | `bash scripts/install-linux.sh --reinstall` | `bash scripts/uninstall-linux.sh` | `~/.local/share/LLSWeigh/` |
+
+---
+
+## Cara Update Aplikasi (Otomatis & Manual Offline)
+
+### Cara 1 — Update Otomatis dari Dalam Aplikasi (Disarankan, Berlaku di Semua OS)
+1. Login sebagai **Administrator**.
+2. Klik pil **Update vX.Y.Z** di bilah atas (*topbar*), atau buka menu **Pengaturan -> Aktivasi & Update**.
+3. Klik **Periksa Pembaruan**. Aplikasi membaca `latest-release.json` langsung tanpa terkena batas rate-limit GitHub API.
+4. Jika versi baru tersedia, klik **Unduh & Pasang Pembaruan** lalu konfirmasi **OK**.
+5. Aplikasi otomatis membuat **cadangan database (`.sql`)** ke folder `backups`, mengunduh paket sesuai OS & arsitektur perangkat, dan memverifikasi **checksum SHA-256** sebelum memasang:
+   - **Windows (`.exe`):** aplikasi menutup otomatis, installer berjalan diam-diam (`/SILENT`), lalu aplikasi terbuka ulang otomatis dengan versi terbaru.
+   - **Linux Debian / Ubuntu (`.deb`):** aplikasi menutup otomatis, muncul **dialog sandi administrator Ubuntu (Polkit `pkexec`)**, paket `.deb` diperbarui otomatis, lalu aplikasi terbuka ulang otomatis dengan versi terbaru.
+   - **macOS (`.dmg`):** berkas `.dmg` terverifikasi otomatis terbuka di Finder -> tutup **LLS Weigh** (`Cmd + Q`) -> seret `LLSWeigh.app` ke **Applications** -> pilih **Replace** -> buka ulang aplikasi.
+   - **Linux Portable (`.tar.gz`):** folder berkas unduhan (`~/.local/share/LLSWeigh/LLSWeigh-updates/`) otomatis terbuka -> ekstrak arsip `.tar.gz` terbaru -> jalankan `bash scripts/install-linux.sh` (atau `sudo bash scripts/install-linux.sh --system`).
+
+### Cara 2 — Update Manual (Untuk Komputer Pos Timbang Offline)
+Jika komputer jembatan timbang tidak terhubung ke internet:
+1. Unduh berkas installer versi terbaru dari [Latest Release](https://github.com/luplupshi/llsweigh-releases/releases/latest) di komputer lain, lalu salin via flashdisk.
+2. Jalankan langkah **Update Manual** sesuai OS pada panduan lengkap di bawah **tanpa perlu uninstall aplikasi lama** (data transaksi & pengaturan tetap aman).
 
 ---
 
@@ -51,15 +71,15 @@ Seluruh paket sudah menyertakan **Java 25 Runtime** bawaan (termasuk dukungan HT
 3. Ikuti wizard instalasi (*Install for me only* atau *Install for all users*).
 4. Centang opsi **Pasang Driver USB-to-Serial** (CH340/FTDI/Prolific/CP210x) dan/atau **Printer Epson LX-310** jika perangkat tersebut digunakan di pos timbang.
 
+#### Update ke Versi Baru
+- **Otomatis dari aplikasi:** buka **Pengaturan -> Aktivasi & Update -> Periksa Pembaruan -> Unduh & Pasang Pembaruan** (otomatis backup `.sql`, verifikasi SHA-256, pasang diam-diam, dan buka ulang aplikasi).
+- **Manual:** unduh dan jalankan `LLSWeigh-<versi-baru>-windows-x64.exe` langsung (upgrade in-place tanpa uninstall dulu).
+
 #### Reinstall / Repair (Pasang Ulang)
 1. Jalankan kembali berkas `LLSWeigh-<versi>-windows-x64.exe` dengan versi yang sama.
 2. Wizard otomatis mendeteksi versi terpasang dan menampilkan konfirmasi **Perbaikan (Repair)** — klik **Yes** untuk memasang ulang berkas aplikasi yang rusak/hilang.
 3. Data transaksi, database, cadangan (backup), konfigurasi, dan laporan **tidak akan dihapus**.
 4. *(Proteksi Anti-Downgrade: menjalankan `.exe` versi lebih lama dari yang sudah terpasang otomatis diblokir agar skema database tidak rusak.)*
-
-#### Update ke Versi Baru
-- **Otomatis dari aplikasi:** buka **Pengaturan -> Aktivasi & Update -> Periksa Pembaruan -> Unduh & Pasang Pembaruan**. Aplikasi otomatis membuat cadangan database `.sql`, memverifikasi SHA-256, memasang pembaruan diam-diam, lalu membuka ulang aplikasi.
-- **Manual:** unduh dan jalankan `LLSWeigh-<versi-baru>-windows-x64.exe` langsung (upgrade in-place tanpa uninstall dulu).
 
 #### Uninstall
 1. Tutup **LLS Weigh**.
@@ -79,14 +99,15 @@ Seluruh paket sudah menyertakan **Java 25 Runtime** bawaan (termasuk dukungan HT
    ```
 4. Untuk indikator timbangan USB-Serial, pilih port `/dev/cu.*` (misalnya `cu.usbserial-*`) pada **Pengaturan -> Indikator**.
 
+#### Update ke Versi Baru
+- **Dari aplikasi:** buka **Pengaturan -> Aktivasi & Update -> Periksa Pembaruan -> Unduh & Pasang Pembaruan**. Aplikasi otomatis mencadangkan database `.sql`, memverifikasi SHA-256 berkas `.dmg`, lalu membuka `.dmg` di Finder — tutup LLS Weigh (`Cmd + Q`), seret `LLSWeigh.app` ke **Applications** -> **Replace**, lalu buka ulang aplikasi.
+- **Manual:** unduh `.dmg` versi terbaru, tutup aplikasi (`Cmd + Q`), buka `.dmg`, seret `LLSWeigh.app` ke **Applications** -> **Replace**.
+
 #### Reinstall / Repair (Pasang Ulang)
 1. Tutup **LLS Weigh** terlebih dahulu (`Cmd + Q`).
-2. Buka berkas `.dmg` versi yang sama atau terbaru.
+2. Buka berkas `.dmg` versi yang sama.
 3. Seret `LLSWeigh.app` ke folder **Applications**, lalu pilih **Replace**.
 4. Seluruh data di `~/Library/Application Support/LLSWeigh/` tetap aman.
-
-#### Update ke Versi Baru
-- **Dari aplikasi:** buka **Pengaturan -> Aktivasi & Update -> Periksa Pembaruan -> Unduh & Pasang Pembaruan**. Aplikasi otomatis mencadangkan database `.sql`, memverifikasi SHA-256 berkas `.dmg`, lalu membuka `.dmg` di Finder — tutup LLS Weigh, seret `LLSWeigh.app` ke **Applications** -> **Replace**, lalu buka ulang aplikasi.
 
 #### Uninstall
 1. Tutup **LLS Weigh** (`Cmd + Q`).
@@ -108,19 +129,19 @@ Pemasangan `.deb` otomatis:
 - Membuat shortcut menu **Office -> LLS Weigh** dan perintah terminal `llsweigh`
 - Menyiapkan aturan izin port serial (`dialout` + aturan `udev` untuk chip CH340/FTDI/CP210x/PL2303)
 
-#### Reinstall / Repair (Pasang Ulang)
-```bash
-sudo apt install --reinstall ./LLSWeigh-<versi>-linux-x64.deb
-```
-- Data di `~/.local/share/LLSWeigh/` tetap aman.
-- *(Proteksi Anti-Downgrade: memasang `.deb` versi lebih lama di atas versi lebih baru otomatis diblokir oleh skrip `preinst` untuk melindungi skema database Flyway.)*
-
 #### Update ke Versi Baru
 - **Otomatis dari dalam aplikasi (Disarankan):** buka **Pengaturan -> Aktivasi & Update -> Periksa Pembaruan -> Unduh & Pasang Pembaruan**. Aplikasi otomatis mencadangkan `.sql`, memverifikasi SHA-256, menutup aplikasi sementara, memunculkan dialog sandi GUI Ubuntu (`pkexec`), memasang `.deb` terbaru, lalu membuka ulang aplikasi secara otomatis.
 - **Manual:**
   ```bash
   sudo apt install ./LLSWeigh-<versi-baru>-linux-x64.deb
   ```
+
+#### Reinstall / Repair (Pasang Ulang)
+```bash
+sudo apt install --reinstall ./LLSWeigh-<versi>-linux-x64.deb
+```
+- Data di `~/.local/share/LLSWeigh/` tetap aman.
+- *(Proteksi Anti-Downgrade: memasang `.deb` versi lebih lama di atas versi lebih baru otomatis diblokir oleh skrip `preinst` untuk melindungi skema database Flyway.)*
 
 #### Uninstall
 ```bash
@@ -150,6 +171,10 @@ bash scripts/install-linux.sh
 sudo bash scripts/install-linux.sh --system
 ```
 
+#### Update ke Versi Baru
+- **Dari aplikasi:** klik **Unduh & Pasang Pembaruan** di **Pengaturan -> Aktivasi & Update** -> folder unduhan terbuka otomatis -> ekstrak `.tar.gz` terbaru -> jalankan `bash scripts/install-linux.sh` (atau `sudo bash scripts/install-linux.sh --system`).
+- **Manual:** ekstrak berkas `.tar.gz` versi terbaru, lalu jalankan kembali `bash scripts/install-linux.sh` (atau `--system`). Versi terpasang dicek otomatis dan downgrade ke versi lebih lama diblokir.
+
 #### Reinstall / Repair (Pasang Ulang)
 ```bash
 # Untuk pemasangan per-user:
@@ -158,9 +183,6 @@ bash scripts/install-linux.sh --reinstall
 # Untuk pemasangan sistem (/opt/llsweigh):
 sudo bash scripts/install-linux.sh --system --reinstall
 ```
-
-#### Update ke Versi Baru
-Ekstrak berkas `.tar.gz` versi terbaru, lalu jalankan kembali `bash scripts/install-linux.sh` (atau `sudo bash scripts/install-linux.sh --system`). Versi terpasang dicek otomatis dan downgrade ke versi lebih lama diblokir.
 
 #### Uninstall
 ```bash
