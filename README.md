@@ -30,78 +30,156 @@ Seluruh paket sudah menyertakan **Java 25 Runtime** bawaan (termasuk dukungan HT
 
 ---
 
-## Panduan Instalasi, Reinstall, & Uninstall per Sistem Operasi
+## Ringkasan Cara Install, Reinstall, & Uninstall Tiap OS
+
+| OS & Paket | Install | Reinstall / Repair | Uninstall | Lokasi Data User (Tetap Aman) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Windows (`.exe`)** | Jalankan `.exe` (Wizard GUI) | Jalankan `.exe` versi sama -> klik **Yes (Repair)** | **Settings -> Apps** atau Start Menu (**Uninstall LLS Weigh**) | `%LOCALAPPDATA%\LLSWeigh\` *(atau folder kerja)* |
+| **macOS (`.dmg`)** | Buka `.dmg` -> seret `LLSWeigh.app` ke **Applications** | Tutup app -> seret `LLSWeigh.app` baru ke **Applications** -> **Replace** | Hapus `LLSWeigh.app` dari **Applications** (Move to Trash) | `~/Library/Application Support/LLSWeigh/` |
+| **Linux Debian / Ubuntu (`.deb`)** | `sudo apt install ./LLSWeigh-*.deb` | `sudo apt install --reinstall ./LLSWeigh-*.deb` | `sudo apt remove llsweigh` atau `sudo bash /opt/llsweigh/scripts/uninstall-linux.sh` | `~/.local/share/LLSWeigh/` |
+| **Linux Portable (`.tar.gz`)** | `bash scripts/install-linux.sh` *(atau `--system`)* | `bash scripts/install-linux.sh --reinstall` | `bash scripts/uninstall-linux.sh` | `~/.local/share/LLSWeigh/` |
+
+---
+
+## Panduan Lengkap per Sistem Operasi
 
 ### 1. Windows (`LLSWeigh-<versi>-windows-x64.exe`)
-- **Install Baru:**
-  1. Unduh dan jalankan `LLSWeigh-<versi>-windows-x64.exe`.
-  2. Bila muncul peringatan *Windows SmartScreen* pada pembukaan awal, klik **More info** -> **Run anyway**.
-  3. Ikuti wizard instalasi (*Install for me only* atau *Install for all users*), lalu centang opsi pemasangan driver **USB-to-Serial (CH340/FTDI/Prolific/CP210x)** dan/atau **Epson LX-310** bila dibutuhkan.
-- **Update & Reinstall (Repair):**
-  - Dari dalam aplikasi: buka **Pengaturan -> Aktivasi & Update -> Periksa Pembaruan -> Unduh & Pasang Pembaruan** (otomatis backup database `.sql`, verifikasi SHA-256, pasang diam-diam, dan buka ulang aplikasi).
-  - Manual: jalankan `.exe` versi baru (upgrade in-place) atau versi sama (muncul konfirmasi **Repair/Pasang Ulang**). Downgrade ke versi lebih lama otomatis diblokir demi keamanan database.
-- **Uninstall:**
-  - Buka **Settings -> Apps** (atau *Control Panel -> Uninstall a program*) atau shortcut **Uninstall LLS Weigh** di Start Menu. Data transaksi (`data/`, `backups/`, `reports/`, `config/`) **tetap aman** dan tidak ikut terhapus.
+
+#### Install Baru
+1. Unduh dan jalankan `LLSWeigh-<versi>-windows-x64.exe`.
+2. Bila muncul peringatan *Windows SmartScreen* pada pembukaan awal, klik **More info** -> **Run anyway**.
+3. Ikuti wizard instalasi (*Install for me only* atau *Install for all users*).
+4. Centang opsi **Pasang Driver USB-to-Serial** (CH340/FTDI/Prolific/CP210x) dan/atau **Printer Epson LX-310** jika perangkat tersebut digunakan di pos timbang.
+
+#### Reinstall / Repair (Pasang Ulang)
+1. Jalankan kembali berkas `LLSWeigh-<versi>-windows-x64.exe` dengan versi yang sama.
+2. Wizard otomatis mendeteksi versi terpasang dan menampilkan konfirmasi **Perbaikan (Repair)** — klik **Yes** untuk memasang ulang berkas aplikasi yang rusak/hilang.
+3. Data transaksi, database, cadangan (backup), konfigurasi, dan laporan **tidak akan dihapus**.
+4. *(Proteksi Anti-Downgrade: menjalankan `.exe` versi lebih lama dari yang sudah terpasang otomatis diblokir agar skema database tidak rusak.)*
+
+#### Update ke Versi Baru
+- **Otomatis dari aplikasi:** buka **Pengaturan -> Aktivasi & Update -> Periksa Pembaruan -> Unduh & Pasang Pembaruan**. Aplikasi otomatis membuat cadangan database `.sql`, memverifikasi SHA-256, memasang pembaruan diam-diam, lalu membuka ulang aplikasi.
+- **Manual:** unduh dan jalankan `LLSWeigh-<versi-baru>-windows-x64.exe` langsung (upgrade in-place tanpa uninstall dulu).
+
+#### Uninstall
+1. Tutup **LLS Weigh**.
+2. Buka **Windows Settings -> Apps -> Installed apps -> LLS Weigh -> Uninstall** (atau lewat *Control Panel -> Programs and Features*, atau shortcut **Uninstall LLS Weigh** di Start Menu).
+3. Data transaksi (`data/`, `config/`, `backups/`, `reports/`, `logs/`) tetap aman dan tidak ikut dihapus.
+
+---
 
 ### 2. macOS (`LLSWeigh-<versi>-macos-arm64.dmg` / `macos-x64.dmg`)
-- **Install Baru:**
-  1. Buka berkas `.dmg` sesuai arsitektur Mac Anda, lalu seret `LLSWeigh.app` ke folder **Applications**.
-  2. Pada pembukaan pertama, bila macOS Gatekeeper menahan aplikasi, klik kanan `LLSWeigh.app` di `/Applications` -> pilih **Open**, atau jalankan di Terminal:
-     ```bash
-     xattr -cr /Applications/LLSWeigh.app
-     ```
-  3. Untuk indikator timbangan USB-Serial, pilih port `/dev/cu.*` (misalnya `cu.usbserial-*`) pada **Pengaturan -> Indikator**.
-- **Update & Reinstall:**
-  - Dari dalam aplikasi (**Pengaturan -> Aktivasi & Update**), berkas `.dmg` terverifikasi SHA-256 otomatis diunduh dan dibuka di Finder — tutup LLS Weigh lalu seret `LLSWeigh.app` ke **Applications** dan pilih **Replace**.
-- **Uninstall:**
-  - Hapus `LLSWeigh.app` dari folder **Applications** (Move to Trash). Data pengguna di `~/Library/Application Support/LLSWeigh/` tetap aman.
+
+#### Install Baru
+1. Unduh berkas `.dmg` sesuai chip Mac Anda (`macos-arm64.dmg` untuk Apple Silicon M1–M4, `macos-x64.dmg` untuk Mac Intel).
+2. Klik ganda `.dmg` lalu seret `LLSWeigh.app` ke folder **Applications**.
+3. Pada pembukaan pertama, bila macOS Gatekeeper menahan aplikasi, klik kanan `LLSWeigh.app` di `/Applications` -> pilih **Open**, atau jalankan di Terminal:
+   ```bash
+   xattr -cr /Applications/LLSWeigh.app
+   ```
+4. Untuk indikator timbangan USB-Serial, pilih port `/dev/cu.*` (misalnya `cu.usbserial-*`) pada **Pengaturan -> Indikator**.
+
+#### Reinstall / Repair (Pasang Ulang)
+1. Tutup **LLS Weigh** terlebih dahulu (`Cmd + Q`).
+2. Buka berkas `.dmg` versi yang sama atau terbaru.
+3. Seret `LLSWeigh.app` ke folder **Applications**, lalu pilih **Replace**.
+4. Seluruh data di `~/Library/Application Support/LLSWeigh/` tetap aman.
+
+#### Update ke Versi Baru
+- **Dari aplikasi:** buka **Pengaturan -> Aktivasi & Update -> Periksa Pembaruan -> Unduh & Pasang Pembaruan**. Aplikasi otomatis mencadangkan database `.sql`, memverifikasi SHA-256 berkas `.dmg`, lalu membuka `.dmg` di Finder — tutup LLS Weigh, seret `LLSWeigh.app` ke **Applications** -> **Replace**, lalu buka ulang aplikasi.
+
+#### Uninstall
+1. Tutup **LLS Weigh** (`Cmd + Q`).
+2. Buka folder **Applications**, klik kanan `LLSWeigh.app` -> **Move to Trash** (atau lewat Terminal: `rm -rf /Applications/LLSWeigh.app`).
+3. Data pengguna di `~/Library/Application Support/LLSWeigh/` tetap aman (hapus manual hanya jika benar-benar ingin menghapus semua data lokal).
+
+---
 
 ### 3. Linux — Debian / Ubuntu / Mint / Raspberry Pi OS (`.deb`)
-- **Install Baru:**
-  ```bash
-  sudo apt install ./LLSWeigh-<versi>-linux-x64.deb
-  # atau untuk ARM64:
-  sudo apt install ./LLSWeigh-<versi>-linux-arm64.deb
-  ```
-  Pemasangan `.deb` otomatis memasang aplikasi di `/opt/llsweigh`, membuat shortcut menu **Office -> LLS Weigh**, perintah terminal `llsweigh`, serta menyiapkan aturan akses port serial (`dialout` + `udev`).
-- **Update & Reinstall:**
-  - **Otomatis dari dalam aplikasi:** buka **Pengaturan -> Aktivasi & Update -> Periksa Pembaruan -> Unduh & Pasang Pembaruan**. Aplikasi otomatis membuat backup `.sql`, memverifikasi SHA-256, menutup aplikasi sementara, meminta sandi administrator Ubuntu (dialog GUI Polkit `pkexec`), memperbarui paket `.deb`, lalu membuka ulang aplikasi.
-  - **Manual / Reinstall:**
-    ```bash
-    sudo apt install --reinstall ./LLSWeigh-<versi>-linux-x64.deb
-    ```
-    *(Paket `.deb` dilengkapi proteksi anti-downgrade otomatis agar versi lama tidak menimpa skema database yang lebih baru.)*
-- **Uninstall:**
-  ```bash
-  sudo apt remove llsweigh
-  # atau lewat skrip terpadu (data transaksi tetap aman):
-  sudo bash /opt/llsweigh/scripts/uninstall-linux.sh
-  ```
-  Data pengguna di `~/.local/share/LLSWeigh/` **tetap aman** saat upgrade maupun uninstall.
 
-### 4. Linux — Portable (`.tar.gz`, Semua Distro)
-- **Install / Upgrade / Reinstall (dengan shortcut & proteksi anti-downgrade):**
+#### Install Baru
+```bash
+sudo apt install ./LLSWeigh-<versi>-linux-x64.deb
+# atau untuk ARM64 (Ubuntu ARM / Raspberry Pi OS 64-bit):
+sudo apt install ./LLSWeigh-<versi>-linux-arm64.deb
+```
+Pemasangan `.deb` otomatis:
+- Memasang aplikasi di `/opt/llsweigh`
+- Membuat shortcut menu **Office -> LLS Weigh** dan perintah terminal `llsweigh`
+- Menyiapkan aturan izin port serial (`dialout` + aturan `udev` untuk chip CH340/FTDI/CP210x/PL2303)
+
+#### Reinstall / Repair (Pasang Ulang)
+```bash
+sudo apt install --reinstall ./LLSWeigh-<versi>-linux-x64.deb
+```
+- Data di `~/.local/share/LLSWeigh/` tetap aman.
+- *(Proteksi Anti-Downgrade: memasang `.deb` versi lebih lama di atas versi lebih baru otomatis diblokir oleh skrip `preinst` untuk melindungi skema database Flyway.)*
+
+#### Update ke Versi Baru
+- **Otomatis dari dalam aplikasi (Disarankan):** buka **Pengaturan -> Aktivasi & Update -> Periksa Pembaruan -> Unduh & Pasang Pembaruan**. Aplikasi otomatis mencadangkan `.sql`, memverifikasi SHA-256, menutup aplikasi sementara, memunculkan dialog sandi GUI Ubuntu (`pkexec`), memasang `.deb` terbaru, lalu membuka ulang aplikasi secara otomatis.
+- **Manual:**
   ```bash
-  tar -xzf LLSWeigh-<versi>-linux-x64.tar.gz
-  cd LLSWeigh
-  bash scripts/install-linux.sh                  # Pasang per-user (tanpa root)
-  # atau sistem (/opt/llsweigh + auto-setup serial):
-  sudo bash scripts/install-linux.sh --system
-  # atau paksa pasang ulang versi sama (Repair):
-  bash scripts/install-linux.sh --reinstall
+  sudo apt install ./LLSWeigh-<versi-baru>-linux-x64.deb
   ```
-- **Uninstall:**
+
+#### Uninstall
+```bash
+sudo apt remove llsweigh
+# atau lewat skrip uninstaller terpadu (data transaksi tetap aman):
+sudo bash /opt/llsweigh/scripts/uninstall-linux.sh
+```
+- Seluruh data transaksi, database, config, dan backup di `~/.local/share/LLSWeigh/` **tetap aman**.
+- Jika benar-benar ingin menghapus seluruh data lokal juga, tambahkan opsi `--purge-data`:
   ```bash
-  bash scripts/uninstall-linux.sh
-  # Tambahkan --purge-data hanya jika ingin menghapus seluruh data lokal di ~/.local/share/LLSWeigh
+  sudo bash /opt/llsweigh/scripts/uninstall-linux.sh --purge-data
   ```
+
+---
+
+### 4. Linux — Portable (`.tar.gz`, Semua Distro: Fedora, Arch, openSUSE, Ubuntu, dll.)
+
+#### Install Baru
+```bash
+tar -xzf LLSWeigh-<versi>-linux-x64.tar.gz
+cd LLSWeigh
+
+# Opsi A: Pasang khusus user saat ini (~/.local/share/LLSWeigh-app, tanpa root)
+bash scripts/install-linux.sh
+
+# Opsi B: Pasang sistem (/opt/llsweigh + otomatis setup izin serial)
+sudo bash scripts/install-linux.sh --system
+```
+
+#### Reinstall / Repair (Pasang Ulang)
+```bash
+# Untuk pemasangan per-user:
+bash scripts/install-linux.sh --reinstall
+
+# Untuk pemasangan sistem (/opt/llsweigh):
+sudo bash scripts/install-linux.sh --system --reinstall
+```
+
+#### Update ke Versi Baru
+Ekstrak berkas `.tar.gz` versi terbaru, lalu jalankan kembali `bash scripts/install-linux.sh` (atau `sudo bash scripts/install-linux.sh --system`). Versi terpasang dicek otomatis dan downgrade ke versi lebih lama diblokir.
+
+#### Uninstall
+```bash
+# Untuk pemasangan per-user:
+bash scripts/uninstall-linux.sh
+
+# Untuk pemasangan sistem (/opt/llsweigh):
+sudo bash /opt/llsweigh/scripts/uninstall-linux.sh
+```
+Data di `~/.local/share/LLSWeigh/` tetap aman kecuali Anda menambahkan `--purge-data`.
+
+---
 
 ### 5. Troubleshooting Kabel USB-Serial Indikator di Ubuntu / Linux
-Jika indikator timbangan menggunakan kabel USB-Serial (khususnya chip **CH340**) dan port `/dev/ttyUSB0` belum terbaca atau muncul pesan izin ditolak (`EACCES`):
+Jika indikator timbangan memakai konverter USB-Serial (terutama chip **CH340**) dan port `/dev/ttyUSB0` belum muncul atau muncul error izin ditolak (`EACCES`):
 ```bash
 sudo bash /opt/llsweigh/scripts/setup-linux-serial.sh --disable-brltty
 ```
-Lalu **logout dan login ulang** (atau cabut-pasang ulang kabel USB-Serial). Opsi `--disable-brltty` mencegah layanan Braille bawaan Ubuntu (`brltty`) merebut port chip CH340.
+Setelah itu **logout lalu login ulang** (atau cabut-pasang kabel USB-Serial). Flag `--disable-brltty` mencegah layanan Braille bawaan Ubuntu (`brltty`) merebut port chip CH340.
 
 ---
 
@@ -122,8 +200,8 @@ Lalu **logout dan login ulang** (atau cabut-pasang ulang kabel USB-Serial). Opsi
 
 ---
 
-## Pemakaian Pertama Kali & Keamanan Data Saat Pembaruan
+## Pemakaian Pertama Kali & Keamanan Data
 
 - **Instalasi Baru:** Saat aplikasi dijalankan pertama kali dengan basis data kosong, layar login otomatis menampilkan formulir **Pendaftaran Administrator Awal Offline** (tidak ada akun bawaan yang ditanam tetap).
 - **Sinkronisasi Cloud Opsional (`https://llsweigh.com`):** Dapat dihubungkan kapan saja melalui **Pengaturan -> Sinkronisasi Cloud** untuk memantau pos timbang dari web maupun aplikasi mobile **LLS Weigh Monitor**, tanpa mengganggu operasional offline.
-- **Pembaruan Versi (Upgrade Aman):** Data transaksi timbang, pengaturan profil usaha, master data, cadangan basis data (`.sql`), serta aktivasi lisensi perangkat **tidak akan terhapus** saat melakukan pembaruan versi—baik melalui installer terbaru maupun melalui tombol **Periksa Pembaruan** (oleh Administrator, otomatis mencadangkan `.sql` terlebih dahulu dan memverifikasi SHA-256 sebelum memasang pembaruan).
+- **Keamanan Data Saat Upgrade / Reinstall / Uninstall:** Data transaksi timbang, pengaturan profil usaha, master data, cadangan basis data (`.sql`), serta aktivasi lisensi perangkat **tidak akan terhapus** saat melakukan pembaruan, pemasangan ulang, maupun penghapusan aplikasi.
